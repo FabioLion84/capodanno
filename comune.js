@@ -9,11 +9,12 @@ const fmt = n => Number(n || 0).toLocaleString('it-IT', { useGrouping: 'always' 
 const mem = { get(k) { try { return JSON.parse(localStorage.getItem('ub_' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('ub_' + k, JSON.stringify(v)); } catch {} } };
 const BLOCCHI = {
   quiz: ['🧠', 'Quiz lampo', 'Una sola risposta. Più sei veloce, più punti fai.'],
-  tap: ['🍾', 'Corsa dei tappi', 'Tocca il pulsante a raffica per far volare il tuo tappo.'],
-  react: ['🎆', 'Riflessi', 'Tocca appena esplode il fuoco. Se anticipi perdi 200 punti!'],
-  chi: ['👀', 'Chi di noi...?', 'Vota una persona. Fa punti chi vota come la maggioranza.'],
+  stappa: ['🍾', 'Sotto pressione', 'La bottiglia si agita e i punti salgono. Incassa prima che esploda, o resti a zero.'],
+  bluff: ['🤥', 'Balle spaziali', 'Una frase vera col buco: inventa una risposta credibile, poi scova quella vera. Punti per chi ci casca.'],
+  chi: ['👀', 'Chi di noi...?', 'Vota senza pietà. Fa punti chi vota come la maggioranza.'],
+  disegno: ['🎨', 'Ritratto infame', 'Disegna sul telefono, poi si vota il migliore. Vince chi fa ridere.'],
   stima: ['🎯', 'Stima', 'Scrivi un numero. Vince chi ci va più vicino.'],
-  finale: ['👑', 'Gran finale', 'Ultimo quiz, punti DOPPI. Si può ancora ribaltare tutto.']
+  finale: ['👑', 'Gran finale', 'Ultima sfida, punti DOPPI. Poi si va al podio.']
 };
 // ---- ora (il parametro ?ora= serve solo per le prove)
 const scarto = par.get('ora') ? new Date(par.get('ora')) - Date.now() : 0;
@@ -69,3 +70,11 @@ function suona(n) {
 }
 let blocco = null;
 async function schermoAcceso() { try { if (document.visibilityState === 'visible') blocco = await navigator.wakeLock?.request('screen'); } catch {} }
+
+const PRE = 3000; // conto alla rovescia prima della bottiglia
+const punti = ms => { const t = Math.max(0, ms) / 1000; return Math.round((7 * t * t + 14 * t + 50) / 10) * 10; };
+const TINTE = ['#0b1626', '#e5483a', '#1f8f6f', '#2f6fd6', '#f0a818'];
+function svgDisegno(d) {
+  return `<svg viewBox="-3 -3 106 106"><rect x="-3" y="-3" width="106" height="106" rx="5" fill="#fff"/>` + d.map(t => { const p = []; for (let i = 1; i + 1 < t.length; i += 2) p.push(+t[i] + ',' + +t[i + 1]); if (p.length === 1) p.push(p[0]); return `<polyline points="${p.join(' ')}" fill="none" stroke="${TINTE[t[0]] || TINTE[0]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('') + '</svg>';
+}
+const BOTTIGLIA = '<svg class="bott" viewBox="0 0 120 300" aria-hidden="true"><g id="tappo"><path d="M44 8q16-12 32 0v20l-5 22H49l-5-22z" fill="#e0b071"/><path d="M42 27h36" stroke="#a9bcd4" stroke-width="4"/></g><path d="M46 50h28v52q34 24 34 62v116q0 14-14 14H26q-14 0-14-14V164q0-38 34-62z" fill="#1f7a4d"/><path d="M45 48h30v40H45z" fill="#ffc84a"/><path d="M12 180h96v66H12z" fill="#fff3d9"/><text x="60" y="222" text-anchor="middle" font-family="Lilita One" font-size="26" fill="#0b1626">2027</text><path d="M24 165q2-22 16-36" stroke="#6fd3a0" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';

@@ -50,7 +50,18 @@ const QUIZ = [
 ["Qual è il simbolo chimico dell'oro?","Au","Ag","Or","Go"],
 ["In quale città si trova la Sagrada Família?","Barcellona","Madrid","Siviglia","Valencia"],
 ["Quante corde ha un violino?","4","5","6","3"],
-["Chi ha scritto «Il barone rampante»?","Italo Calvino","Umberto Eco","Cesare Pavese","Primo Levi"]
+["Chi ha scritto «Il barone rampante»?","Italo Calvino","Umberto Eco","Cesare Pavese","Primo Levi"],
+["Cos'è la veisalgia?","I postumi della sbornia","La paura dei baci","La gelosia patologica","L'insonnia da caffè"],
+["Con cosa si allunga la vodka nel Moscow Mule?","Ginger beer","Acqua tonica","Cola","Succo di mirtillo"],
+["Da quale pianta si ricava la tequila?","Agave","Canna da zucchero","Mais","Aloe"],
+["In quale lingua fu scritto il Kamasutra?","Sanscrito","Arabo","Persiano","Cinese"],
+["In quale città è nato Giacomo Casanova?","Venezia","Napoli","Parigi","Siviglia"],
+["Cosa descrive la scala Kinsey?","L'orientamento sessuale","Il grado alcolico","Il dolore","La gelosia"],
+["In che anno il divorzio è diventato legge in Italia?","1970","1948","1981","1962"],
+["Quale Paese beve più birra a testa?","Repubblica Ceca","Germania","Irlanda","Belgio"],
+["Quale animale maschio ha il pene a cavatappi?","Anatra","Cavallo","Canguro","Delfino"],
+["In quale film di Kubrick c'è una festa segreta in maschera?","Eyes Wide Shut","Shining","Arancia meccanica","Lolita"],
+["Nel Settecento, chi era il cicisbeo?","L'accompagnatore di una donna sposata","Un ladro di gioielli","Un confessore","Un oste"]
 ];
 // STIMA: [domanda, risposta numerica, unità]
 const STIMA = [
@@ -69,15 +80,46 @@ const STIMA = [
 ["Quanti litri contiene una bottiglia Nabucodonosor?",15,"litri"],
 ["In che anno si sono svolte le prime Olimpiadi moderne?",1896,""],
 ["A quanti anni è morta la regina Elisabetta II?",96,"anni"],
-["Quanti secondi ci sono in un'ora?",3600,"secondi"]
+["Quanti secondi ci sono in un'ora?",3600,"secondi"],
+["Quante conquiste vanta Don Giovanni nella sola Spagna, secondo Leporello?",1003,"donne"],
+["In che anno è uscito il primo numero di Playboy?",1953,""],
+["In che anno gli USA hanno approvato la pillola anticoncezionale?",1960,""],
+["Quanti litri contiene una barrique bordolese?",225,"litri"],
+["Quante calorie ha un grammo di alcol puro?",7,"calorie"]
 ];
 // CHI DI NOI...
 const CHI = [
-"si addormenterà per primo stasera?","dirà «da domani dieta» e mangerà lenticchie a colazione?","vincerebbe un reality di sopravvivenza?","arriva sempre in ritardo?",
-"si perderebbe anche con il navigatore?","diventerà famoso nel 2027?","passa più tempo al telefono?","ha il ballo più imbarazzante?",
-"farebbe amicizia con un alieno?","piange guardando i film?","mangerebbe l'ultima fetta senza chiedere?","si iscriverà in palestra e ci andrà due volte?",
-"canta sotto la doccia?","scoppierebbe a ridere nel momento sbagliato?","comprerebbe una cosa inutile alle 3 di notte?","sopravvivrebbe a un'apocalisse zombie?",
-"dimenticherebbe il proprio compleanno?","partirebbe domani per il giro del mondo?","racconta sempre la stessa storia?","ruberebbe il telecomando?",
-"vincerebbe a nascondino?","parla nel sonno?","adotterebbe dieci gatti?","manderebbe un messaggio alla persona sbagliata?",
-"brucerebbe anche l'acqua della pasta?","sarebbe il miglior presidente del mondo?","ha già rotto i buoni propositi del 2027?","si commuoverà a mezzanotte?"
+"ha scritto all'ex dopo il terzo bicchiere?","flirterebbe con un vigile per evitare la multa?","ha la cronologia che non farebbe mai vedere?","finge meglio che un regalo gli piaccia?",
+"ha avuto l'appuntamento più disastroso?","sparirebbe da una festa senza salutare?","direbbe «sto arrivando» ancora sotto la doccia?","ha stalkerato di più sui social?",
+"farebbe il bagno nudo a mezzanotte?","si sposerebbe a Las Vegas per scherzo?","ha raccontato la bugia più grossa al capo?","verrebbe buttato fuori da un locale?",
+"ha più segreti a questo tavolo?","reggerebbe meno in un interrogatorio?","ha usato la scusa «ho mal di testa» più volte?","si farebbe un tatuaggio stasera?",
+"spende di più per cose che nasconde al partner?","andrebbe a un reality di coppie?","ha mandato uno screenshot alla persona di cui parlava?","sarebbe l'amante più maldestro in un film?",
+"bacerebbe uno sconosciuto a mezzanotte?","riciclerebbe un regalo ricevuto da qualcuno qui presente?","ha il gusto peggiore in fatto di ex?","finirebbe la serata a dare consigli d'amore?",
+"negherebbe anche davanti alle prove?","farebbe karaoke senza che nessuno glielo chieda?","domani non ricorderà questa domanda?","ha finto di lavorare da casa stando altrove?",
+"guiderebbe una fuga dopo una rapina?","si innamora più in fretta?","ha letto i messaggi di qualcun altro?","chiederebbe il conto diviso al centesimo?"
 ];
+// BLUFF: [frase vera con ___, risposta vera, due false di riserva]
+const BLUFF = [
+["In Svizzera è vietato tenere un solo ___, perché soffrirebbe di solitudine.","porcellino d'India","pesce rosso","asino"],
+["Nel 1923 il fantino Frank Hayes vinse una corsa pur essendo ___.","morto","ubriaco","bendato"],
+["Il wombat fa la cacca a forma di ___.","cubo","ciambella","stella"],
+["Nel 1932 l'Australia mandò l'esercito contro ___, senza riuscire a vincere.","gli emù","i conigli","i surfisti"],
+["Il Viagra fu studiato all'inizio per curare ___.","l'angina","la calvizie","il singhiozzo"],
+["Nel 2004 un toast che sembrava raffigurare ___ fu venduto per 28.000 dollari.","la Madonna","Elvis","Lady Diana"],
+["L'animale nazionale della Scozia è ___.","l'unicorno","la pecora","il mostro di Loch Ness"],
+["Nel 1518, a Strasburgo, centinaia di persone non riuscivano a smettere di ___.","ballare","ridere","starnutire"],
+["Il dottor Kellogg sosteneva che una dieta insipida frenasse ___.","la libido","la calvizie","l'invidia"],
+["A Kawasaki, in Giappone, ogni primavera si porta in processione ___ gigante.","un pene","un gambero","un reggiseno"],
+["Negli anni '30 dell'Ottocento il ketchup fu venduto come ___.","medicina","afrodisiaco","lucido da scarpe"],
+["Per un volo di una settimana della prima astronauta USA, la NASA propose di imbarcare 100 ___.","assorbenti interni","rossetti","paia di calze"],
+["Nel 1919 Boston fu travolta da un'onda di ___.","melassa","birra","maionese"],
+["Si racconta che l'astronomo Tycho Brahe avesse ___, morto dopo aver bevuto troppa birra.","un alce","un nano di corte","un orso"],
+["Nel 1979 una donna svedese dichiarò di aver sposato ___.","il Muro di Berlino","il proprio cavallo","un fantasma"],
+["Nel 1978 qualcuno rubò ___ di Charlie Chaplin e chiese un riscatto.","la salma","i baffi finti","la dentiera"],
+["Le lontre marine a volte dormono ___.","tenendosi per mano","dentro le conchiglie","a testa in giù"],
+["In Norvegia un pinguino ha ricevuto il grado di ___.","generale","bagnino","ambasciatore"]
+];
+// DISEGNO: {N} diventa il nome di un giocatore a caso
+const DISEGNO = ["{N} dopo il quinto brindisi","{N} al primo appuntamento","{N} il primo gennaio alle 7 del mattino","{N} beccato a mentire","{N} che balla da solo in mezzo alla pista","{N} tra trent'anni","{N} in luna di miele","{N} che scrive all'ex alle 3 di notte","{N} come supereroe inutile","{N} in versione calendario sexy","{N} che si nasconde dal capo","{N} in prova costume"];
+// PEGNI per chi è in fondo alla classifica
+const PEGNI = ["racconta la tua figuraccia peggiore","fai un brindisi in rima, con quello che vuoi nel bicchiere","leggi ad alta voce l'ultimo messaggio inviato (o paga un giro)","imita qualcuno al tavolo finché non indovinano","confessa una bugia detta quest'anno","fai un complimento sincero a chi è in testa","fai la tua mossa di ballo migliore, adesso","racconta il tuo peggior appuntamento","servi da bere a tutti","parla con accento straniero fino alla prossima classifica","lascia che il gruppo scelga la tua foto profilo per un'ora","fai una dichiarazione d'amore a una forchetta"];

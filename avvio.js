@@ -1,6 +1,6 @@
 (function () {
   const pulisci = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-  const io = mem.get('io') || {}, code = pulisci(par.get('s')), salvata = mem.get('partita');
+  const io = mem.get('io') || {}, code = pulisci(par.get('s')), salvata = mem.get('partita2');
   if (io.code && io.code === code && io.nome && AV.includes(io.avatar)) return avviaTelefono(code, io.nome, io.avatar); // rientro automatico
   let av = AV.includes(io.avatar) ? io.avatar : AV[Math.floor(Math.random() * AV.length)];
   const riprendi = salvata && Date.now() - salvata.quando < 8 * 36e5;
