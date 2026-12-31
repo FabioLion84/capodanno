@@ -159,7 +159,7 @@ function avviaTabellone(salvato) {
   const btn = t => `<button class="btn" id="avanti">${t}</button>`;
   function lista() {
     const l = classifica(), max = Math.max(1, l[0]?.pt || 1);
-    return `<ol class="classifica ${l.length > 8 ? 'due' : ''}">` + l.map((p, i) => { const v = prima.indexOf(p.id), d = v < 0 ? 0 : v - i; return `<li style="--c:${colore(p.c)};--w:${p.pt / max}"><b>${i + 1}</b><span class="chi">${esc(p.av)} ${esc(p.nome)}</span><i>${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : ''}</i><strong>${fmt(p.pt)}</strong></li>`; }).join('') + '</ol>';
+    return `<ol class="classifica ${l.length > (ph === 'end' ? 4 : 8) ? 'due' : ''}">` + l.map((p, i) => { const v = prima.indexOf(p.id), d = v < 0 ? 0 : v - i; return `<li style="--c:${colore(p.c)};--w:${p.pt / max}"><b>${i + 1}</b><span class="chi">${esc(p.av)} ${esc(p.nome)}</span><i>${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : ''}</i><strong>${fmt(p.pt)}</strong></li>`; }).join('') + '</ol>';
   }
   const guadagni = () => `<div class="guadagni">` + Object.entries(res).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([id, v]) => { const p = perId(id); return p ? `<span class="pill" style="--c:${colore(p.c)}">${esc(p.av)} ${esc(p.nome)} <b>${v > 0 ? '+' : '−'}${fmt(Math.abs(v))}</b></span>` : ''; }).join('') + `</div>`;
   function disegnaT() {
