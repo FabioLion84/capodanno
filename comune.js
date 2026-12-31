@@ -11,8 +11,8 @@ const BLOCCHI = {
   quiz: ['🧠', 'Quiz lampo', 'Una sola risposta. Più sei veloce, più punti fai.'],
   stappa: ['🍾', 'Sotto pressione', 'La bottiglia si agita e i punti salgono. Incassa prima che esploda, o resti a zero.'],
   bluff: ['🤥', 'Balle spaziali', 'Una frase vera col buco: inventa una risposta credibile, poi scova quella vera. Punti per chi ci casca.'],
-  chi: ['👀', 'Chi di noi...?', 'Vota senza pietà. Fa punti chi vota come la maggioranza.'],
-  disegno: ['🎨', 'Ritratto infame', 'Disegna sul telefono, poi si vota il migliore. Vince chi fa ridere.'],
+  chi: ['👀', 'Chi di noi...?', 'Vota una persona del gruppo. Fa punti chi vota come la maggioranza.'],
+  disegno: ['🎨', 'Ritratto d\'autore', 'Disegna sul telefono, poi si vota il migliore. Il talento non serve.'],
   stima: ['🎯', 'Stima', 'Scrivi un numero. Vince chi ci va più vicino.'],
   finale: ['👑', 'Gran finale', 'Ultima sfida, punti DOPPI. Poi si va al podio.']
 };

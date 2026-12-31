@@ -52,7 +52,7 @@ function avviaTelefono(code, nome, avatar) {
       const p = Number(S.res?.[id] ?? 0), ho = r === S.step && v !== null; let d = '';
       if (g.k === 'quiz') d = 'Risposta giusta: ' + esc(g.op?.[S.rv?.ok]);
       if (g.k === 'stima') d = 'Era ' + esc(S.rv?.ok) + (g.u ? ' ' + esc(g.u) : '');
-      if (g.k === 'stappa') d = ho ? 'Hai incassato in tempo. Esplodeva a ' + punti(S.rv?.d) + '.' : 'È esplosa! Troppa avidità.';
+      if (g.k === 'stappa') d = ho ? 'Hai incassato in tempo. Esplodeva a ' + punti(S.rv?.d) + '.' : 'È esplosa prima che incassassi.';
       if (g.k === 'vota') d = 'Era vera: ' + esc(S.rv?.ok);
       if (g.k === 'galleria') d = 'Miglior artista: ' + (S.rv?.top || []).map(x => esc(S.p.find(q => q[0] === x)?.[1])).join(', ');
       if (g.k === 'chi') d = 'Più votato: ' + (S.rv?.top || []).map(x => esc(S.p.find(q => q[0] === x)?.[1])).join(', ');
